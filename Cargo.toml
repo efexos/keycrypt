@@ -1,6 +1,6 @@
 [package]
 name = "keycrypt"
-version = "0.2.3"
+version = "0.3.0"
 edition = "2024"
 
 description = "AES-256-GCM encryption helpers backed by the OS keychain (auto-init key on encrypt, strict decrypt, Zeroize in-memory keys)."
@@ -16,16 +16,8 @@ path = "source/lib.rs"
 
 [dependencies]
 aes-gcm = { version = "0.11.1", features = ["rand_core"] }
-base64 = "0.23.1"
-thiserror = "2.0.23"
 zeroize = "1.9.2"
 
 # Use keyring's cross-platform v1 API and its platform-selected native backend.
-[target.'cfg(target_os = "macos")'.dependencies]
-keyring = { version = "4.2.0", default-features = false, features = ["v1"] }
-
-[target.'cfg(target_os = "linux")'.dependencies]
-keyring = { version = "4.2.0", default-features = false, features = ["v1"] }
-
-[target.'cfg(windows)'.dependencies]
+[target.'cfg(any(target_os = "macos", target_os = "linux", windows))'.dependencies]
 keyring = { version = "4.2.0", default-features = false, features = ["v1"] }

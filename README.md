@@ -14,6 +14,7 @@ key on first use, while decryption never auto-initializes and returns
 
 ## Features
 
+- **Minimal audited dependencies**: Uses `aes-gcm`, `zeroize`, and `keyring` with built-in RFC 4648 URL-safe Base64 and standard error implementations (no `thiserror` or `base64` crate dependencies)
 - **AES-256-GCM** authenticated encryption (confidentiality and integrity)
 - **Fresh 12-byte random nonce** generated via the OS RNG for every encryption
 - **Fixed domain-separation AAD** (`keycrypt:crypto:v1`)
@@ -30,7 +31,7 @@ Add `keycrypt` to your `Cargo.toml`:
 
 ```toml
 [dependencies]
-keycrypt = "0.2.2"
+keycrypt = "0.3.0"
 ```
 
 Or run:
@@ -121,7 +122,7 @@ All functions return `Result<_, CryptoError>`:
 | `Randomness(String)` | OS random number generator failure |
 | `InvalidFormat` | Input string is not `v1:nonce:ciphertext` or `nonce:ciphertext` |
 | `InvalidNonce` | Decoded nonce is not 12 bytes |
-| `Base64(base64::DecodeError)` | Base64 decoding failed |
+| `Base64(Base64Error)` | Built-in URL-safe Base64 decoding failed |
 | `InvalidStoredKey` | Existing keychain entry is not 32 bytes after decoding |
 | `EncryptionFailed` | AES-GCM encryption failure |
 | `DecryptionFailed` | Authentication failed (wrong key, corrupted data, or AAD mismatch) |
